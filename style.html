@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dom parts 2</title>
+</head>
+<body>
+  
+  <ul class="languages">
+    <li>javascript</li>
+  </ul>
+
+  <script>
+    const body = document.querySelector('body')
+    body.style.backgroundColor="orange"
+
+
+    const addLanguages = (langName)=>{
+      const list = document.createElement('li')
+      list.innerHTML=` ${langName}`
+      document.querySelector('.languages').appendChild(list)
+      // const addText =document.createTextNode("Typescript")
+      // list.appendChild(addText)
+      // document.body.appendChild(list)
+    }
+     addLanguages("typescript")
+     addLanguages("typescript")
+
+
+     const addLanguage =(addLang)=>{
+      const list = document.createElement('li')
+      // const addText =document.createTextNode(addLang)
+      list.appendChild(document.createTextNode(addLang))
+       document.querySelector('.languages').appendChild(list)
+     }
+
+     addLanguage("typescript")
+     addLanguage("java")
+
+ // edit
+
+    const secondLang= document.querySelector("li:nth-Child(2)")
+  
+    console.log(secondLang)
+    const replace = document.createElement("li")
+    replace.textContent="javascript"
+    secondLang.replaceWith(replace)
+
+  const thirdLang = document.querySelector("li:nth-Child(3)")
+  thirdLang.outerHTML='<li> python</li>'
+
+  const lastlang = document.querySelector("li:last-child")
+  lastlang.remove()
+
+  const second = document.querySelector('li:nth-child(2)')
+  second.outerHTML='<li> typecript</li>'
+
+  const first = document.querySelector('li:nth-child(1)')
+    first.outerHTML = '<li> java</li>'
+
+      const  third= document.querySelector('li:nth-child(3)')
+       third.remove()
+  </script>
+</body>
+</html>
